@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>MVC User Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="MVC User Hub home"><span class="brand-mark">M</span><span>MVC User Hub</span></a>
+      <span class="api-status"><i aria-hidden="true"></i> Frontend preview</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">ACCOUNT & COMMUNITY</p>
+      <h1>User Management, made simple.</h1>
+      <p class="subtitle">Create an account, sign in, and browse the community.</p>
+    </section>
+
+    <p id="message" class="notice" role="status" aria-live="polite" hidden></p>
+
+    <section class="auth-grid" aria-label="Account access">
+      <article class="card">
+        <div class="card-heading"><div><p class="eyebrow">NEW HERE?</p><h2>Create account</h2></div><span class="step">01</span></div>
+        <form id="signupForm" class="form-stack">
+          <label>Username<input type="text" id="signupUsername" name="username" placeholder="e.g. ali_khan" autocomplete="username" maxlength="40"></label>
+          <label>Email<input type="email" id="signupEmail" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<input type="password" id="signupPassword" name="password" placeholder="At least 8 characters" autocomplete="new-password" minlength="8" required></label>
+          <button class="button button-primary" type="submit">Create account <span aria-hidden="true">?</span></button>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-heading"><div><p class="eyebrow">WELCOME BACK</p><h2>Sign in</h2></div><span class="step">02</span></div>
+        <form id="loginForm" class="form-stack">
+          <label>Email<input type="email" id="loginEmail" name="email" placeholder="you@example.com" autocomplete="email" required></label>
+          <label>Password<input type="password" id="loginPassword" name="password" placeholder="Your password" autocomplete="current-password" minlength="8" required></label>
+          <button class="button button-dark" type="submit">Sign in <span aria-hidden="true">?</span></button>
+        </form>
+        <p id="loginInfo" class="login-info" aria-live="polite">You’re signed out.</p>
+      </article>
+    </section>
+
+    <section class="card directory" aria-labelledby="directoryTitle">
+      <div class="directory-heading">
+        <div><p class="eyebrow">THE COMMUNITY</p><h2 id="directoryTitle">Member directory</h2><p class="muted">Browse members and update their about text.</p></div>
+        <span class="member-count" id="memberCount">— members</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Member</th><th scope="col">Email</th><th scope="col">About</th><th scope="col">Action</th></tr></thead>
+          <tbody id="userList"><tr><td colspan="4" class="empty-state">Loading members…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="pagination"><span id="pageNo">Page 1</span><div><button class="button button-light" id="prevBtn" type="button" disabled>? Previous</button><button class="button button-light" id="nextBtn" type="button">Next ?</button></div></div>
+    </section>
+
+    <form id="aboutForm" class="card edit-card" hidden>
+      <div class="card-heading"><div><p class="eyebrow">PROFILE</p><h2>Edit <span id="aboutUser"></span></h2></div><button type="button" id="cancelEdit" class="text-button">Cancel</button></div>
+      <label>About<textarea id="aboutText" rows="3" maxlength="300" placeholder="A few words about this member"></textarea></label>
+      <button class="button button-primary" type="submit">Save changes <span aria-hidden="true">?</span></button>
+    </form>
+
+    <footer>Built with Express, MongoDB &amp; JWT <span>•</span> MVC Setup</footer>
+  </main>
+  <script src="script.js" defer></script>
+</body>
+</html>
